@@ -1,0 +1,227 @@
+% Created 2026-10-17 Sat 22:53
+% Intended LaTeX compiler: pdflatex
+\documentclass[t, 9pt, aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage{listings}
+\lstdefinelanguage{org}{}
+\graphicspath{{./}{qatplate/}{figs/}{../figs/}}
+\usepackage{qatplate}
+\usepackage{physics}
+\definecolor{darkcrimson}{HTML}{931314}
+\colorlet{qatalert}{darkcrimson}
+\colorlet{qatexample}{green!50!black}
+\setbeamercolor{structure}{fg=darkcrimson}
+\setbeamercolor{alerted text}{fg=qatalert}
+\setbeamercolor{block title alerted}{fg=qatalert}
+\setbeamercolor{block title example}{fg=qatexample}
+\AtBeginSection{\begin{frame}[plain]\sectionpage\end{frame}}
+\institute{Quantum Architecture and Algorithms team}
+\titlegraphic{\includegraphics[height=1.3cm]{img/dark-crimson-qat.png}}
+\collaborators{Example collaborators: A. Researcher and B. Scientist}
+\titlebottomlogos{\includegraphics[height=0.5cm]{img/ens.jpg}\hspace{0.4cm}\includegraphics[height=0.5cm]{img/cnrs.png}\hspace{0.4cm}\includegraphics[height=0.5cm]{img/inria.pdf}}
+\usetheme{default}
+\author{QAT team}
+\date{\today}
+\title{QAT Beamer style}
+\subtitle{An Org-mode example and user guide}
+\hypersetup{
+ pdfauthor={QAT team},
+ pdftitle={QAT Beamer style},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={},
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\section*{Start with the style}
+\label{sec:orgd98eb26}
+
+\begin{frame}[label={sec:org7f16d57},fragile]{Put the package beside your presentation}
+ Copy the \texttt{qatplate/} directory into the project that contains your Org file.
+When the Org file is in the project root and the style is in its \texttt{qatplate/}
+subdirectory, load it with:
+
+\begin{lstlisting}[language=org,numbers=none]
+#+latex_class: beamer
+#+latex_class_options: [t, 9pt, aspectratio=169]
+#+latex_header: \usepackage{qatplate/qatplate}
+\end{lstlisting}
+
+In Emacs, use \texttt{C-c C-e l P} to export and compile the PDF, or \texttt{C-c C-e l b} to
+write the Beamer \texttt{.tex} file. Run export with the working directory set to the
+directory containing the Org file. For this example, that is \texttt{qatplate/}; there,
+the preamble loads \texttt{qatplate.sty} as \texttt{\textbackslash{}usepackage\{qatplate\}} and image paths
+start with \texttt{img/}. In batch mode, run
+\texttt{emacs -{}-{}batch readme.org -{}-{}eval '(org-beamer-export-to-pdf)'} from \texttt{qatplate/}
+to produce \texttt{readme.pdf}. The title page, section dividers, and header in this
+file are live examples of the style.
+\end{frame}
+\begin{frame}[label={sec:org99c01cb},fragile]{Set the accent and title-page details}
+ The style leaves the accent color to each presentation. These settings define
+the dark-crimson accent used here and set the alert and example colors:
+
+\begin{lstlisting}[language=org,numbers=none]
+#+latex_header: \definecolor{darkcrimson}{HTML}{931314}
+#+latex_header: \colorlet{qatalert}{darkcrimson}
+#+latex_header: \colorlet{qatexample}{green!50!black}
+#+latex_header: \setbeamercolor{structure}{fg=darkcrimson}
+#+latex_header: \setbeamercolor{alerted text}{fg=qatalert}
+#+latex_header: \setbeamercolor{block title alerted}{fg=qatalert}
+#+latex_header: \setbeamercolor{block title example}{fg=qatexample}
+\end{lstlisting}
+
+Use the usual Org title fields (\texttt{\#+title:}, \texttt{\#+subtitle:}, \texttt{\#+author:},
+\texttt{\#+date:}). Add optional title-page details in the \LaTeX{} header:
+\texttt{\textbackslash{}institute\{...\}}, \texttt{\textbackslash{}titlegraphic\{...\}}, \texttt{\textbackslash{}collaborators\{...\}}, and
+\texttt{\textbackslash{}titlebottomlogos\{...\}}. Image paths are relative to the project root.
+\end{frame}
+\section*{Organize sections and frames}
+\label{sec:org0ce0959}
+
+\begin{frame}[label={sec:org7925b9e},fragile]{Org headings become presentation structure}
+ Use a single-star heading for a section and a double-star heading for a frame.
+With \texttt{\#+options: H:2}, deeper headings become Beamer blocks inside that frame.
+
+\begin{lstlisting}[language=org,numbers=none]
+ * Section title
+
+ ** Frame title
+Frame content goes here.
+
+ *** Block title
+Block content goes here.
+\end{lstlisting}
+
+The preamble setting \texttt{\textbackslash{}AtBeginSection\{\textbackslash{}begin\{frame\}[plain]\textbackslash{}sectionpage\textbackslash{}end\{frame\}\}}
+adds the QAT section divider before each section. Remove that setting if you
+want sections without divider slides.
+\end{frame}
+\begin{frame}[label={sec:orgee35afe},fragile]{Lists, emphasis, and footnotes}
+ Org lists and emphasis export directly. A frame footnote stays at the bottom
+of the slide and has no horizontal rule, as shown here.\footnote{The QAT style removes the default footnote rule.}
+
+\begin{itemize}
+\item Use short bullets to make the main points easy to scan.
+\item Use \texttt{*bold*} or \texttt{/italic/} for emphasis.
+\item Cite a source with an ordinary Org footnote.
+\end{itemize}
+\end{frame}
+\section*{Use blocks for results and examples}
+\label{sec:org7161a33}
+
+\begin{frame}[label={sec:org9beed48}]{Standard, alert, and example blocks}
+The three columns below are Org headings with Beamer environments. Alert and
+example blocks receive thin colored rules; ordinary blocks keep Beamer's
+default appearance.
+\begin{columns}
+\begin{column}{.32\columnwidth}
+\begin{block}{Definition}
+Use an ordinary block for supporting information.
+\end{block}
+\end{column}
+\begin{column}{.32\columnwidth}
+\begin{alertblock}{Caution}
+Use an alert block for a key risk or condition.
+\end{alertblock}
+\end{column}
+\begin{column}{.32\columnwidth}
+\begin{exampleblock}{Example}\label{sec:orgb948b55}
+Use an example block for a concrete case.
+\end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+\begin{frame}[label={sec:orgfa898cb}]{Theorem and proof environments}
+Org's theorem-like Beamer environments also use the style's thin accent rule.
+\begin{theorem}[Theorem]\label{sec:org2dc1f56}
+For a stated assumption, a theorem records a result that follows from it.
+\end{theorem}
+\begin{proof}[Proof]
+Keep the proof on the slide concise; put a longer argument in the notes or a
+separate source.
+\end{proof}
+\end{frame}
+\section*{Arrange text and figures}
+\label{sec:org0043671}
+
+\begin{frame}[label={sec:org194cf40},fragile]{Columns with an Org image}
+ Use a column heading with \texttt{BEAMER\_env: column} and \texttt{BEAMER\_COL} to control its
+width. The following image uses a regular Org file link and an export width.
+\begin{columns}
+\begin{column}{.55\columnwidth}
+\begin{itemize}
+\item Text and figures can share one frame.
+\item Column widths are fractions of the slide width.
+\item Set image size with \texttt{\#+attr\_latex: :width ...}.
+\end{itemize}
+\end{column}
+\begin{column}{.38\columnwidth}
+\begin{center}
+\includegraphics[width=.5\linewidth]{img/dark-crimson-qat.png}
+\end{center}
+\end{column}
+\end{columns}
+\end{frame}
+\section*{Image layouts}
+\label{sec:orgff52af2}
+
+\qatfullheightimage{orchestra.jpg}
+\begin{frame}[label={sec:org0c8fbd7},fragile]{Full-frame image}
+ The image-only frame above uses \texttt{\textbackslash{}qatfullheightimage} outside an Org frame
+heading. It preserves the image proportions and crops a wide image slightly
+at the left to fill the slide.
+\end{frame}
+\begin{frame}[label={sec:orga55bdd4},fragile]{Full-height image on the right}
+ Keep the text in the left column and place \texttt{\textbackslash{}qatrightimagepanel} in a second
+column. The image reaches the slide's right and bottom edges.
+\begin{columns}
+\begin{column}{.55\columnwidth}
+\begin{itemize}
+\item The image fills the right side.
+\item The text remains in the regular slide area.
+\item This works well for a photograph or a tall plot.
+\end{itemize}
+\end{column}
+\begin{column}{.40\columnwidth}
+\qatrightimagepanel{orchestra.jpg}
+\end{column}
+\end{columns}
+\end{frame}
+\begin{frame}[label={sec:org1520f12}]{Full-height image on the left}
+Leave the first column for the image and put the text in the right column.
+The left panel starts below the frame title and runs to the bottom edge.
+\begin{columns}
+\begin{column}{.42\columnwidth}
+\vspace{4cm}
+\end{column}
+\begin{column}{.53\columnwidth}
+\begin{itemize}
+\item A left-side image can introduce a section or method.
+\item Keep its labels and other important details away from the crop.
+\end{itemize}
+
+\qatleftimagepanel{orchestra.jpg}
+\end{column}
+\end{columns}
+\end{frame}
+\section*{Credits}
+\label{sec:orgf718da5}
+
+\begin{frame}[label={sec:org79c4fb7}]{Credits and source}
+This style is based on Hugo Thomas' Beamer template. The example content and
+names on the title page are placeholders; replace them with details for your
+presentation.
+\end{frame}
+\end{document}
