@@ -68,6 +68,16 @@ Use the usual Org title fields (=#+title:=, =#+subtitle:=, =#+author:=,
 =\institute{...}=, =\titlegraphic{...}=, =\collaborators{...}=, and
 =\titlebottomlogos{...}=. Image paths are relative to the project root.
 
+The QAT logo in the slide header defaults to =img/dark-crimson-qat.png=. To
+match another accent, choose the logo with =\qatlogo{...}= in the LaTeX
+header, for example with the crimson logo (main color =DB143B=):
+
+#+begin_src org
+#+latex_header: \qatlogo{img/crimson-qat.png}
+#+end_src
+
+The path is looked up under =qatplate/= first, then as given.
+
 * Organize sections and frames
 
 ** Org headings become presentation structure
